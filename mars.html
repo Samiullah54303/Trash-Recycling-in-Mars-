@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ✅ FAVICON / LOGO IMAGE -->
+  <!-- 👉 Replace this link below with your own logo image URL -->
+  <link rel="icon" type="image/png" href="https://scontent.fkhi6-1.fna.fbcdn.net/v/t39.30808-6/558667271_1178758704280551_7260024646472462597_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFnmkSx9n5ulj6wyVwwXURH9vRXyEgT4LD29FfISBPgsEZiURbRSk2vfPoWuyGiT1N2wM0EzpUByA-ZM_3gTJrT&_nc_ohc=dI7rJ__RWCcQ7kNvwG5CcQr&_nc_oc=AdlSGIx0R4FU0xpaP7oRmgeH9P8cSmPVPi4_Gxs6GUlwVeKxbbLb0XCrgZCbzmC6Irk&_nc_zt=23&_nc_ht=scontent.fkhi6-1.fna&_nc_gid=VEDTDMAkYEqqTlcdAOP6mg&oh=00_Aff3ihYdgYLu5M-iCKE4S7nOozmipUMSdKWI-RHmPUiIgg&oe=68E7E4EA">
+  <link rel="apple-touch-icon" href="https://scontent.fkhi6-1.fna.fbcdn.net/v/t39.30808-6/558667271_1178758704280551_7260024646472462597_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFnmkSx9n5ulj6wyVwwXURH9vRXyEgT4LD29FfISBPgsEZiURbRSk2vfPoWuyGiT1N2wM0EzpUByA-ZM_3gTJrT&_nc_ohc=dI7rJ__RWCcQ7kNvwG5CcQr&_nc_oc=AdlSGIx0R4FU0xpaP7oRmgeH9P8cSmPVPi4_Gxs6GUlwVeKxbbLb0XCrgZCbzmC6Irk&_nc_zt=23&_nc_ht=scontent.fkhi6-1.fna&_nc_gid=VEDTDMAkYEqqTlcdAOP6mg&oh=00_Aff3ihYdgYLu5M-iCKE4S7nOozmipUMSdKWI-RHmPUiIgg&oe=68E7E4EA">
+  <link rel="shortcut icon" type="image/x-icon" href="https://scontent.fkhi6-1.fna.fbcdn.net/v/t39.30808-6/558667271_1178758704280551_7260024646472462597_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFnmkSx9n5ulj6wyVwwXURH9vRXyEgT4LD29FfISBPgsEZiURbRSk2vfPoWuyGiT1N2wM0EzpUByA-ZM_3gTJrT&_nc_ohc=dI7rJ__RWCcQ7kNvwG5CcQr&_nc_oc=AdlSGIx0R4FU0xpaP7oRmgeH9P8cSmPVPi4_Gxs6GUlwVeKxbbLb0XCrgZCbzmC6Irk&_nc_zt=23&_nc_ht=scontent.fkhi6-1.fna&_nc_gid=VEDTDMAkYEqqTlcdAOP6mg&oh=00_Aff3ihYdgYLu5M-iCKE4S7nOozmipUMSdKWI-RHmPUiIgg&oe=68E7E4EA">
+
+  <title>Mars Trash Recycling Project</title>
+
+  <style>
+    :root{
+      --mars-red: #ff4b2b;
+      --panel: rgba(10,10,10,0.72);
+      --accent: #ff8a50;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #f4f4f4;
+      background: #000;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ⭐ STARFIELD BACKGROUND */
+    canvas#starfield{
+      position:fixed;
+      top:0;left:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+      display:block;
+      background: radial-gradient(ellipse at bottom, #0d1a26 0%, #000 100%);
+    }
+
+    /* MARS LOGO BACKGROUND (Watermark) */
+    .mars-logo-bg{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      width:500px;
+      height:500px;
+      background:url('https://upload.wikimedia.org/wikipedia/commons/0/02/Mars_symbol.svg') no-repeat center/contain;
+      opacity:0.06;
+      z-index:1;
+      pointer-events:none;
+      filter: drop-shadow(0 0 18px rgba(255,75,43,0.4));
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse{
+      0%,100%{opacity:0.05; transform:translate(-50%,-50%) scale(1);}
+      50%{opacity:0.12; transform:translate(-50%,-50%) scale(1.05);}
+    }
+
+    .wrap{
+      position:relative;
+      z-index:5;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 28px;
+      background: linear-gradient(90deg, rgba(139,0,0,0.85), rgba(200,40,20,0.6));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    header h1{
+      font-size:20px;
+      letter-spacing:0.6px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    /* ✅ LOGO FIXED */
+    header h1 img{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.4);
+      filter: drop-shadow(0 0 4px rgba(255,75,43,0.8));
+    }
+
+    nav a{
+      color:white;
+      margin-left:14px;
+      text-decoration:none;
+      font-weight:600;
+      opacity:0.95;
+    }
+    nav a:hover{opacity:1;text-decoration:underline}
+
+    main.container{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      align-items:center;
+      justify-content:center;
+      padding:36px 20px;
+      flex:1;
+    }
+
+    .card{
+      width:min(1100px,95%);
+      background: linear-gradient(180deg, rgba(20,20,20,0.65), rgba(10,10,10,0.6));
+      border-radius:14px;
+      padding:22px;
+      display:flex;
+      gap:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      align-items:center;
+    }
+
+    .content{flex:1; color:#f6f6f6;}
+    .content h2{color:var(--accent); margin-bottom:6px; font-size:20px;}
+    .content p{margin-bottom:12px; line-height:1.5; color:#dcdcdc;}
+
+    .bullets{margin-top:8px;margin-bottom:14px}
+    .bullets li{margin:8px 0; list-style:none; padding-left:22px; position:relative;}
+    .bullets li:before{
+      content:"•"; position:absolute; left:0; color:var(--mars-red); font-weight:700;
+    }
+
+    .visual{
+      width:320px; min-width:260px; display:flex;
+      align-items:center; justify-content:center;
+    }
+
+    .mars-wrap{
+      width:260px; height:260px; border-radius:50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255,120,80,0.14), transparent 20%),
+                  linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: inset 0 -12px 30px rgba(0,0,0,0.35), 0 12px 30px rgba(0,0,0,0.6);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .mars{
+      width:230px; height:230px; border-radius:50%;
+      background-image: url('https://scontent.fkhi6-1.fna.fbcdn.net/v/t39.30808-6/558667271_1178758704280551_7260024646472462597_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFnmkSx9n5ulj6wyVwwXURH9vRXyEgT4LD29FfISBPgsEZiURbRSk2vfPoWuyGiT1N2wM0EzpUByA-ZM_3gTJrT&_nc_ohc=dI7rJ__RWCcQ7kNvwG5CcQr&_nc_oc=AdlSGIx0R4FU0xpaP7oRmgeH9P8cSmPVPi4_Gxs6GUlwVeKxbbLb0XCrgZCbzmC6Irk&_nc_zt=23&_nc_ht=scontent.fkhi6-1.fna&_nc_gid=VEDTDMAkYEqqTlcdAOP6mg&oh=00_Aff3ihYdgYLu5M-iCKE4S7nOozmipUMSdKWI-RHmPUiIgg&oe=68E7E4EA');
+      background-size:cover; background-position:center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6), inset 0 10px 24px rgba(255,255,255,0.02);
+      animation: spin 22s linear infinite;
+    }
+
+    @keyframes spin{
+      from{transform:rotateY(0deg) rotateZ(0deg);}
+      to{transform:rotateY(360deg) rotateZ(2deg);}
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-8px);}
+      100%{transform:translateY(0);}
+    }
+
+    footer{
+      text-align:center;
+      padding:14px;
+      color:#cfcfcf;
+      opacity:0.9;
+    }
+
+    @media (max-width:880px){
+      .card{flex-direction:column; align-items:center}
+      .visual{width:100%}
+      .mars-wrap{width:200px;height:200px}
+      header h1 img{width:28px;height:28px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ⭐ STARFIELD BACKGROUND -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- MARS LOGO BACKGROUND -->
+  <div class="mars-logo-bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <h1>
+        <!-- ✅ REPLACE BELOW IMAGE URL WITH YOUR LOGO -->
+        <img src="https://scontent.fkhi6-1.fna.fbcdn.net/v/t39.30808-6/558667271_1178758704280551_7260024646472462597_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFnmkSx9n5ulj6wyVwwXURH9vRXyEgT4LD29FfISBPgsEZiURbRSk2vfPoWuyGiT1N2wM0EzpUByA-ZM_3gTJrT&_nc_ohc=dI7rJ__RWCcQ7kNvwG5CcQr&_nc_oc=AdlSGIx0R4FU0xpaP7oRmgeH9P8cSmPVPi4_Gxs6GUlwVeKxbbLb0XCrgZCbzmC6Irk&_nc_zt=23&_nc_ht=scontent.fkhi6-1.fna&_nc_gid=VEDTDMAkYEqqTlcdAOP6mg&oh=00_Aff3ihYdgYLu5M-iCKE4S7nOozmipUMSdKWI-RHmPUiIgg&oe=68E7E4EA" alt="Mars Logo">
+        Mars Trash Recycling Project
+      </h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#why">Why Recycle?</a>
+        <a href="#notes">Notes</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card" id="home">
+        <div class="content">
+          <h2>Welcome to the project</h2>
+          <p>This website explains how and why we might recycle human-made debris on Mars.</p>
+
+          <h2 id="why">Why recycle on Mars?</h2>
+          <ul class="bullets">
+            <li>Sending materials from Earth is extremely costly.</li>
+            <li>Reusing metal/plastic/fabric saves money and reduces mission risk.</li>
+            <li>Cleaning debris helps protect scientific studies and future landings.</li>
+          </ul>
+
+          <h2 id="notes">How this project is made</h2>
+          <p>- Animated star background uses a canvas.<br>
+          - Rotating Mars logo adds a 3D effect.<br>
+          - Built with only HTML, CSS, and JS.</p>
+        </div>
+
+        <aside class="visual">
+          <div class="mars-wrap">
+            <div class="mars" role="img" aria-label="Mars Logo"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card" id="about">
+        <div class="content">
+          <h2>About This Project</h2>
+          <p>This project combines space science with web coding. It highlights how recycling trash on Mars could be part of future missions.</p>
+          <p>Ideal for students, science clubs, or anyone learning HTML and CSS. Customize it or present it as a mini science+coding demo.</p>
+        </div>
+      </section>
+
+      <section class="card" id="contact">
+        <div class="content">
+          <h2>Contact</h2>
+          <p>Want to use this in your class or project? Reach out below:</p>
+          <ul class="bullets">
+            <li>Email: <a href="mailto:khansahadab280@gmail.com">khansahadab280@gmail.com</a></li>
+            <li>NASA: <a href="https://www.nasa.gov/" target="_blank">https://www.nasa.gov/</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Made by [Mars Manifest team] — Mars Trash Recycling Project • Teacher-ready
+    </footer>
+  </div>
+
+  <script>
+    // 🌌 STARFIELD ANIMATION FIXED
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    const STAR_COUNT = 160;
+
+    function resize(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars(){
+      stars = [];
+      for(let i=0; i<STAR_COUNT; i++){
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5,
+          a: Math.random(),
+          twinkle: Math.random() * 0.02 + 0.005,
+          dir: Math.random() > 0.5 ? 1 : -1
+        });
+      }
+    }
+
+    function drawStars(){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "white";
+      for(const s of stars){
+        ctx.globalAlpha = s.a;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function updateStars(){
+      for(const s of stars){
+        s.a += s.twinkle * s.dir;
+        if(s.a <= 0){ s.a = 0; s.dir = 1; }
+        if(s.a >= 1){ s.a = 1; s.dir = -1; }
+      }
+    }
+
+    function loop(){
+      drawStars();
+      updateStars();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      initStars();
+    });
+
+    resize();
+    initStars();
+    loop();
+  </script>
+
+
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  chat-icon="https:&#x2F;&#x2F;scontent.fkhi6-1.fna.fbcdn.net&#x2F;v&#x2F;t39.30808-6&#x2F;558667271_1178758704280551_7260024646472462597_n.jpg?stp=dst-jpg_p526x296_tt6&amp_nc_cat=103&ampccb=1-7&amp_nc_sid=833d8c&amp_nc_eui2=AeFnmkSx9n5ulj6wyVwwXURH9vRXyEgT4LD29FfISBPgsEZiURbRSk2vfPoWuyGiT1N2wM0EzpUByA-ZM_3gTJrT&amp_nc_ohc=dI7rJ__RWCcQ7kNvwG5CcQr&amp_nc_oc=AdlSGIx0R4FU0xpaP7oRmgeH9P8cSmPVPi4_Gxs6GUlwVeKxbbLb0XCrgZCbzmC6Irk&amp_nc_zt=23&amp_nc_ht=scontent.fkhi6-1.fna&amp_nc_gid=VEDTDMAkYEqqTlcdAOP6mg&ampoh=00_Aff3ihYdgYLu5M-iCKE4S7nOozmipUMSdKWI-RHmPUiIgg&ampoe=68E7E4EA"
+  intent="WELCOME"
+  chat-title="Mars-manifest"
+  agent-id="efbee0dd-4984-47ee-aa67-635500fa52de"
+  language-code="en"
+></df-messenger>
+
+</body>
+</html>
